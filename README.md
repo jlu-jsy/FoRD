@@ -2,7 +2,7 @@
 
 AAAI-27 · Shuyang Jiao, Xiaoyu Xing, Chengcheng Xu, Wenzhuo Song, Xueyan Liu
 
-This repository implements FoRD **on Graph2Edits**. It covers supervised training,
+This repository implements FoRD. It covers supervised training,
 Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation.
 It does not include MEGAN, R-SMILES, checkpoints or external rerankers.
 The default objective follows the paper equations. 
