@@ -4,9 +4,8 @@ AAAI-27 · Shuyang Jiao, Xiaoyu Xing, Chengcheng Xu, Wenzhuo Song, Xueyan Liu
 
 This repository implements FoRD **on Graph2Edits**. It covers supervised training,
 Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation.
-It does not include MEGAN, R-SMILES, datasets, checkpoints or external rerankers.
-The default objective follows the paper equations. See [implementation notes](NOTES.md)
-before comparing with historical runs.
+It does not include MEGAN, R-SMILES, checkpoints or external rerankers.
+The default objective follows the paper equations. 
 
 ## Environment and inputs
 
@@ -44,7 +43,6 @@ python check_canonicalization.py
 The check calls the original Graph2Edits canonicalize_prod.py mapping function.
 Running that upstream file directly writes canonicalized CSVs, so use a separate
 scratch copy for that. Source files contain id, class and reactants>reagents>production.
-See [data audit](NOTES.md#data-audit) for split counts and RDKit differences.
 
 The next commands derive the vocabulary from training only and extract edits
 for all splits. Only training requires tensor batches. Use trusted joblib files
