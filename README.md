@@ -93,7 +93,7 @@ CKPT_DIR=experiments/uspto_50k/without_rxn_class/$RUN
 mkdir -p "$CKPT_DIR"
 
 wget -O "$CKPT_DIR/epoch_116.pt" \
-    https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_Graph2Edits_USPTO50K_Unknown.pt
+    https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_USPTO50K_Unknown.pt
 ```
 
 ### Reproduce the reported results
