@@ -2,10 +2,7 @@
 
 AAAI-27 · Shuyang Jiao, Xiaoyu Xing, Chengcheng Xu, Wenzhuo Song, Xueyan Liu
 
-This repository implements FoRD. It covers supervised training,
-Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation.
-It does not include MEGAN, R-SMILES, checkpoints or external rerankers.
-The default objective follows the paper equations. 
+This repository implements FoRD. It covers supervised training, Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation. Pretrained Graph2Edits-based FoRD checkpoints are available on [Hugging Face](https://huggingface.co/jlu-jsy/FoRD). This repository does not include MEGAN, R-SMILES or external rerankers. The default objective follows the paper equations.
 
 ## Environment and inputs
 
@@ -65,6 +62,59 @@ training and evaluation for the known setting. Training saves best.pt and improv
 under experiments/uspto_50k/{without_rxn_class,with_rxn_class}/RUN.
 The scheduler and checkpoint use greedy validation edit-sequence accuracy.
 Beam validation uses canonical reactant-set accuracy, a separate metric.
+
+## Pretrained Checkpoint
+
+The pretrained FoRD checkpoint on USPTO-50K (unknown reaction
+classes) is publicly available on
+[Hugging Face](https://huggingface.co/jlu-jsy/FoRD).
+
+| Backbone | Reaction Class | Top-1 (%) | Top-3 (%) | Top-5 (%) | Top-10 (%) | Checkpoint |
+|---|---|---:|---:|---:|---:|---|
+| Graph2Edits + FoRD | Unknown | 58.0 | 79.9 | 86.9 | 92.2 | [Download](https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_Graph2Edits_USPTO50K_Unknown.pt) |
+
+### Download the checkpoint
+
+```bash
+RUN=pretrained_ford
+CKPT_DIR=experiments/uspto_50k/without_rxn_class/$RUN
+
+mkdir -p "$CKPT_DIR"
+
+wget -O "$CKPT_DIR/epoch_116.pt" \
+    https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_Graph2Edits_USPTO50K_Unknown.pt
+```
+
+### Reproduce the reported results
+
+After completing the data preprocessing described above,
+run the following command without retraining:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python eval.py \
+    --dataset uspto_50k \
+    --split test \
+    --experiments pretrained_ford \
+    --checkpoint epoch_116.pt \
+    --beam_size 10 \
+    --step_beam_size 10 \
+    --max_steps 9 \
+    --length_penalty 0.1
+```
+
+Expected results on the complete USPTO-50K test set
+(5,004 reactions):
+
+| Metric | Accuracy (%) |
+|---|---:|
+| Top-1 | 57.9536 |
+| Top-3 | 79.9161 |
+| Top-5 | 86.8505 |
+| Top-10 | 92.1663 |
+
+The checkpoint and decoding configuration reproduce the
+reported FoRD results in the AAAI-27 paper after rounding
+to one decimal place.
 
 ## Manual evaluation (skip if using the wrapper)
 
