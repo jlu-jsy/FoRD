@@ -1,3 +1,10 @@
+Official implementation of the AAAI 2027 paper:
+
+**Bridging Generation and Ranking in Graph-Edit Retrosynthesis**
+
+[Paper (arXiv)](ARXIV_URL) |
+[Pretrained Checkpoint](https://huggingface.co/jlu-jsy/FoRD)
+
 # FoRD: Bridging Generation and Ranking in Graph-Edit Retrosynthesis
 
 AAAI-27 · Shuyang Jiao, Xiaoyu Xing, Chengcheng Xu, Wenzhuo Song, Xueyan Liu
@@ -158,3 +165,17 @@ for molecular graph editing*, 2023). Please credit Graph2Edits, R-Drop and FoRD
 when using this implementation. No new license is assigned to upstream code.
 
 Upstream code attribution and MIT terms: [LICENSE-Graph2Edits](LICENSE-Graph2Edits).
+
+## Citation
+
+If you find our work useful, please cite:
+
+```bibtex
+@inproceedings{jiao2027ford,
+  title={Bridging Generation and Ranking in Graph-Edit Retrosynthesis},
+  author={Jiao, Shuyang and Xing, Xiaoyu and Xu, Chengcheng and
+          Song, Wenzhuo and Liu, Xueyan},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
+}
+```
