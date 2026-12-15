@@ -2,7 +2,7 @@ Official implementation of the AAAI 2027 paper:
 
 **Bridging Generation and Ranking in Graph-Edit Retrosynthesis**
 
-[Paper (arXiv)](ARXIV_URL) |
+[Paper (arXiv)](https://arxiv.org/abs/2612.21760) |
 [Pretrained Checkpoint](https://huggingface.co/jlu-jsy/FoRD)
 
 # FoRD: Bridging Generation and Ranking in Graph-Edit Retrosynthesis
