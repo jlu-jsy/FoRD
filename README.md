@@ -9,7 +9,7 @@ Official implementation of the AAAI 2027 paper:
 
 AAAI-27 · Shuyang Jiao, Xiaoyu Xing, Chengcheng Xu, Wenzhuo Song, Xueyan Liu
 
-This repository implements FoRD. It covers supervised training, Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation. Pretrained Graph2Edits-based FoRD checkpoints are available on [Hugging Face](https://huggingface.co/jlu-jsy/FoRD). This repository does not include MEGAN, R-SMILES or external rerankers. The default objective follows the paper equations.
+This repository implements FoRD. It covers supervised training, Focused R-Drop, length-normalized beam search and canonical reactant-set evaluation. Pretrained FoRD checkpoints are available on [Hugging Face](https://huggingface.co/jlu-jsy/FoRD). This repository does not include MEGAN, R-SMILES or external rerankers. The default objective follows the paper equations.
 
 ## Framework
 
