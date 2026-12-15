@@ -82,7 +82,7 @@ classes) is publicly available on
 
 | Backbone | Reaction Class | Top-1 (%) | Top-3 (%) | Top-5 (%) | Top-10 (%) | Checkpoint |
 |---|---|---:|---:|---:|---:|---|
-| FoRD | Unknown | 58.0 | 79.9 | 86.9 | 92.2 | [Download](https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_Graph2Edits_USPTO50K_Unknown.pt) |
+| FoRD | Unknown | 58.0 | 79.9 | 86.9 | 92.2 | [Download](https://huggingface.co/jlu-jsy/FoRD/resolve/main/FoRD_USPTO50K_Unknown.pt) |
 
 ### Download the checkpoint
 
